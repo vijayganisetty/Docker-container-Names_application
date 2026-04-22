@@ -1,12 +1,27 @@
 version: "1.0"
 
 services:
-  app:
-    image: docker-demo:1.0
+  mysql:
+    image: mysql:8
+    container_name: mysql
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: vijay
+      MYSQL_DATABASE: mappings
     ports:
-      - 8080:9090
+      - "3308:3306"
     volumes:
-      - name-vol:/app
+      - mysql-data:/var/lib/mysql
+
+
+  app:
+    image: docker-demo:2.0
+    environment:
+      SERVER_PORT: 9090
+      DB_HOST: mysql
+    ports:
+      - 9090:9090
 
 volumes:
   name-vol:
+  mysql-data:
